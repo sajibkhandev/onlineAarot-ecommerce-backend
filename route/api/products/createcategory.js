@@ -6,6 +6,6 @@ const createCategoryController = require('../../../controllers/createCategoryCon
 
 
 
-_.post('/createsubcategory',createCategoryController)
+_.post('/createcategory',createCategoryController)
 
 module.exports=_

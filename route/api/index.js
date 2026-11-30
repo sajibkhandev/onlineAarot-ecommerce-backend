@@ -10,6 +10,7 @@ const Viewcategory =require('./products/viewcategory')
 const Deletecategory =require('./products/deletecategory')
 const Updatecategory =require('./products/updatecategory')
 const Createsubcategory =require('./products/createsubcategory')
+const Createproduct =require('./products/createproduct')
 
 _.use('/authentication',Registration)
 _.use('/authentication',Login)
@@ -22,5 +23,6 @@ _.use('/product',Viewcategory)
 _.use('/product',Deletecategory)
 _.use('/product',Updatecategory)
 _.use('/product',Createsubcategory)
+_.use('/product',Createproduct)
 
 module.exports=_
