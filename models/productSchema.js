@@ -12,7 +12,7 @@ const productSchema = new Schema({
         type:String
     },
     image:{
-        type:String,
+        type:[String],
         // required:true,
     },
     regulerprice:{

@@ -28,6 +28,6 @@ const upload = multer({ storage: storage });
 
 
 
-_.post('/createproduct',upload.single('image'),createProductController)
+_.post('/createproduct',upload.array('image',12),createProductController)
 
 module.exports=_

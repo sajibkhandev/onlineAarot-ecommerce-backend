@@ -1,10 +1,21 @@
 const Product =require('../models/productSchema')
+const cloudinaryMiddlewar = require('../middlewars/cloudinaryMiddlewar')
+
 
 
 const createProductController=async(req,res)=>{
     let {name,descripation,image,regulerprice,saleprice,slug}=req.body
     // console.log(name,descripation,image,regulerprice,saleprice,slug);
-    console.log(req.file.filename);
+    // console.log(req.files);
+
+     let imageUrl = await Promise.all(
+      req.files.map(async (file) => {
+        let result = await cloudinaryMiddlewar(file.path);
+        return result.secure_url;
+      })
+    );
+    console.log(imageUrl);
+    
     
 
     let existingProduct= await Product.find({name:name})
@@ -16,7 +27,7 @@ const createProductController=async(req,res)=>{
       let product =  new Product({
             name,
             descripation,
-            image:`http://localhost:3000/uploads/${req.file.filename}`,
+            image:imageUrl,
             regulerprice,
             saleprice,
             slug
